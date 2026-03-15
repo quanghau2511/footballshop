@@ -1,0 +1,133 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Categories.aspx.cs" Inherits="Admin_Categories" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Quản lý danh mục - Football Shop Admin</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="../Content/Css/style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Admin Header -->
+        <header class="admin-header bg-dark text-white">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <h3 class="mb-0">
+                            <i class="fas fa-cog"></i> Football Shop Admin
+                        </h3>
+                    </div>
+                    <div class="col-md-8 text-end">
+                        <span class="me-3">
+                            <i class="fas fa-user"></i> 
+                            <asp:Label ID="lblAdminName" runat="server"></asp:Label>
+                        </span>
+                        <a href="../Default.aspx" class="btn btn-outline-light btn-sm me-2">
+                            <i class="fas fa-home"></i> Xem website
+                        </a>
+                        <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn btn-danger btn-sm" OnClick="lnkLogout_Click">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </asp:LinkButton>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="adminNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Default.aspx">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ManageProducts.aspx">
+                                <i class="fas fa-box"></i> Quản lý sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="Categories.aspx">
+                                <i class="fas fa-tags"></i> Quản lý danh mục
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Orders.aspx">
+                                <i class="fas fa-shopping-cart"></i> Quản lý đơn hàng
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Customers.aspx">
+                                <i class="fas fa-users"></i> Quản lý khách hàng
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content py-4">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-tags"></i> Quản lý danh mục
+                                </h5>
+                                <asp:Button ID="btnAddCategory" runat="server" Text="Thêm danh mục" 
+                                    CssClass="btn btn-primary" OnClick="btnAddCategory_Click" />
+                            </div>
+                            <div class="card-body">
+                                <!-- Categories Grid -->
+                                <asp:GridView ID="gvCategories" runat="server" AutoGenerateColumns="False" 
+                                    CssClass="table table-striped table-hover" DataKeyNames="CategoryID"
+                                    OnRowEditing="gvCategories_RowEditing" OnRowDeleting="gvCategories_RowDeleting">
+                                    <Columns>
+                                        <asp:BoundField DataField="CategoryID" HeaderText="ID" ReadOnly="True" />
+                                        <asp:BoundField DataField="CategoryName" HeaderText="Tên danh mục" />
+                                        <asp:BoundField DataField="Description" HeaderText="Mô tả" />
+                                        <asp:TemplateField HeaderText="Thao tác">
+                                            <ItemTemplate>
+                                                <asp:LinkButton ID="lnkEdit" runat="server" CommandName="Edit" 
+                                                    CssClass="btn btn-sm btn-outline-primary me-1">
+                                                    <i class="fas fa-edit"></i> Sửa
+                                                </asp:LinkButton>
+                                                <asp:LinkButton ID="lnkDelete" runat="server" CommandName="Delete" 
+                                                    CssClass="btn btn-sm btn-outline-danger"
+                                                    OnClientClick="return confirm('Bạn có chắc muốn xóa danh mục này?');">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </asp:LinkButton>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+
+                                <!-- No Categories Message -->
+                                <asp:Panel ID="pnlNoCategories" runat="server" Visible="false" CssClass="text-center py-4">
+                                    <i class="fas fa-tags fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">Chưa có danh mục nào. Nhấn "Thêm danh mục" để bắt đầu.</p>
+                                </asp:Panel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </form>
+</body>
+</html>
