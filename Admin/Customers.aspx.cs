@@ -7,12 +7,6 @@ using FootballShop;
 public partial class Admin_Customers : Page
 {
     private DataAccess dataAccess = new DataAccess();
-    
-    // Explicit control declarations
-    protected System.Web.UI.WebControls.Panel pnlAlert;
-    protected System.Web.UI.WebControls.Panel pnlSuccess;
-    protected System.Web.UI.WebControls.Label lblAlert;
-    protected System.Web.UI.WebControls.Label lblSuccess;
 
     protected void Page_Load(object sender, EventArgs e)
     {
